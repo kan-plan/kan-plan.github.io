@@ -238,25 +238,25 @@ footer { color: var(--ink3); font-size: 13px; border-top: 1px solid var(--hair);
    zones    : 매집 구간 등 (from~to)
    floor    : 바닥 시나리오
    items    : 맨 아래 '전체 가격 지도'에 그릴 선·구간                                  */
-const UPDATED = "2026-12-05 03:10";
+const UPDATED = "2026-12-05 12:35";
 
 const ASSETS = [
   {
     id: "btc", name: "BTC", unit: "", scale: "log", lo: 20500, hi: 100000,
-    now: { p: 51204, at: "12/5 01:05" }, live: "BTC-USDT-SWAP",
-    status: ["숏 50% 보유", "short"],
-    next: "익절 자리는 그대로, 롱은 48.5k · 46.7k 두 자리만 받아요",
+    now: { p: 43809, at: "12/5 12:06" }, live: "BTC-USDT-SWAP",
+    status: ["숏 30% 보유", "short"],
+    next: "47k 익절 도달, 다음은 41k에서 15%. 롱 자리 48.5k · 46.7k도 지나갔어요",
     journey: {
       side: "short", entry: 85677.9, title: "숏 익절 여정", sub: "3달 스윙 숏을 네 번에 나눠 정리해요. 비율은 처음 물량 기준이에요.",
       steps: [
         { k: "1차", p: 55963.5, pct: 50, done: true },
-        { k: "2차", p: 47000, pct: 20 },
+        { k: "2차", p: 47000, pct: 20, done: true },
         { k: "3차", p: 41000, pct: 15 },
         { k: "완익", p: 38000, pct: 15 }
       ],
       foot: "예: 처음 1개를 잡았다면 56k에서 0.5개, 47k에서 0.2개, 41k와 38k에서 0.15개씩 정리해서 완익."
     },
-    longs: { title: "롱 매수 자리", sub: "두 자리만 받을 예정이에요 (12/5).", list: [48500, 46700] },
+    longs: { title: "롱 매수 자리", sub: "두 자리 모두 12/5 급락 때 가격이 지나갔어요. 다음 자리는 칸 확인 중이에요.", list: [48500, 46700] },
     zones: [
       { k: "현물 매집", c: "spot", from: 48000, to: 24000, n: "48k부터 24k까지 나눠서" },
       { k: "선물 저배율 매집", c: "fut", from: 41000, to: 39000, n: "청산가는 23k 아래로 안전하게" }
@@ -268,8 +268,8 @@ const ASSETS = [
     ] },
     lanes: ["스윙", "현물", "선물"],
     items: [
-      { kind: "level", lane: 1, p: 85677.9, c: "short", label: "숏 진입가", note: "50% 보유" },
-      { kind: "level", lane: 1, p: 47000, c: "take", label: "2차 20%", note: "" },
+      { kind: "level", lane: 1, p: 85677.9, c: "short", label: "숏 진입가", note: "30% 보유" },
+      { kind: "level", lane: 1, p: 47000, c: "take", label: "2차 20% 완료", note: "12/5 도달" },
       { kind: "level", lane: 1, p: 41000, c: "take", label: "3차 15%", note: "" },
       { kind: "level", lane: 1, p: 38000, c: "take", below: true, label: "완익 15%", note: "" },
       { kind: "band", lane: 3, top: 48500, bot: 46700, c: "fut", label: "롱 48.5 · 46.7k", note: "두 자리만" },
@@ -322,6 +322,7 @@ const NOTES = { at: "11/06 17:55", title: "이쯤에서 보는 미장", items: [
   { k: "엔비디아", v: "55불 가면 주식으로 다 담으면 될 듯" }
 ], foot: "하락은 피했지만 너무 많은 사람이 피를 흘려서 마음 아프네요." };
 const LOG = [
+  { t: "12/05 12:35", m: "12/5 급락(장중 41.7k): 2차 익절 47k 도달 -> 숏 정리 70%, 남은 30%. 롱 자리 48.5k · 46.7k 도 가격이 지나감(칸 체결 여부 확인 중). 가격이 지난 자리는 자동으로 '도달' 표시." },
   { t: "12/05 03:10", m: "칸 12/5 03:03: 숏 익절 자리는 그대로(47k 20% · 41k 15% · 38k 15% 완익). 롱 매수는 48.5k · 46.7k 두 자리만 (50.5k · 48k · 45k 삭제)." },
   { t: "12/03 20:50", m: "사이트 새 단장: 현재가를 크게, 숏 익절 여정(완료 50% → 47k → 41k → 38k 완익), 롱 자리·바닥 시나리오를 큰 숫자로. 가격 지도와 표는 아래로." },
   { t: "12/03 20:35", m: "칸 12/3 20:30: 숏 익절 순서 확정. 처음 물량 기준 56k 50%(완료) → 47k 20% → 41k 15% → 38k 15%로 완익. 35~47k 분할 표시는 이 세 자리로 바꿨어요." },
@@ -384,21 +385,22 @@ function journey(a) {
   const short = J.side === "short", now = a.now.p, last = J.steps.at(-1).p;
   const L = Math.log, pos = p => Math.max(0, Math.min(1, (L(J.entry) - L(p)) / (L(J.entry) - L(last)))) * (short ? 1 : -1);
   const at = p => (Math.abs(pos(p)) * 100).toFixed(2) + "%";
-  const done = J.steps.filter(s => s.done).reduce((t, s) => t + s.pct, 0);
-  const nx = J.steps.find(s => !s.done);
+  J.steps.forEach(s => { s.hit = s.done || (short ? now <= s.p : now >= s.p); });
+  const done = J.steps.filter(s => s.hit).reduce((t, s) => t + s.pct, 0);
+  const nx = J.steps.find(s => !s.hit);
   let h = `<section class="scene"><div class="scene-head"><h2>${esc(J.title)}</h2><p>${esc(J.sub)}</p></div>
     <div class="journey">
       <div class="j-top"><div class="j-done num">${done}%<small>정리 완료</small></div>
         <div class="j-meta">진입 <b class="num">${full(a, J.entry)}</b><br>${nx ? `다음 <b class="num">${fmt(a, nx.p)}</b> 까지 <span class="num">${pct(now, nx.p)}</span>` : "완익"}</div></div>
       <div class="track"><div class="rail"><i style="width:${at(now)}"></i></div>
         <div class="node entry" style="left:0"><b></b><span class="num">${fmt(a, J.entry)}</span></div>
-        ${J.steps.map(s => `<div class="node${s.done ? " done" : ""}" style="left:${at(s.p)}"><b></b><span class="num">${fmt(a, s.p)}</span></div>`).join("")}
+        ${J.steps.map(s => `<div class="node${s.hit ? " done" : ""}" style="left:${at(s.p)}"><b></b><span class="num">${fmt(a, s.p)}</span></div>`).join("")}
         <div class="me" style="left:${at(now)}"><em class="num">${fmt(a, now)}</em><i></i></div>
       </div>
-      <div class="steps">${J.steps.map(s => `<div class="step${s.done ? " done" : ""}${s === nx ? " nextup" : ""}">
-          <div class="k"><span>${esc(s.k)}</span><span>${s.done ? "완료" : s === nx ? "다음" : "대기"}</span></div>
+      <div class="steps">${J.steps.map(s => `<div class="step${s.hit ? " done" : ""}${s === nx ? " nextup" : ""}">
+          <div class="k"><span>${esc(s.k)}</span><span>${s.done ? "완료" : s.hit ? "도달" : s === nx ? "다음" : "대기"}</span></div>
           <div class="p num">${fmt(a, s.p)}</div>
-          <div class="q">물량 <b>${s.pct}%</b>${s.done ? "" : ` · <span class="num">${pct(now, s.p)}</span>`}</div></div>`).join("")}</div>
+          <div class="q">물량 <b>${s.pct}%</b>${s.hit ? "" : ` · <span class="num">${pct(now, s.p)}</span>`}</div></div>`).join("")}</div>
       ${J.foot ? `<p class="j-foot">${esc(J.foot)}</p>` : ""}
     </div></section>`;
   return h;
@@ -413,9 +415,9 @@ function longs(a) {
   const B = a.longs; if (!B) return "";
   const zones = (a.zones || []).map(z => `<div class="tile"><div class="k">${esc(z.k)}</div>
       <div class="p num range c-${z.c}">${fmt(a, z.from)}<i>→</i>${fmt(a, z.to)}</div><div class="d">${esc(z.n)}</div>
-      <div class="n num">시작까지 ${pct(a.now.p, z.from)}</div></div>`).join("");
+      <div class="n num">${a.now.p <= z.from && a.now.p >= z.to ? "지금 이 구간이에요" : a.now.p < z.to ? "구간 아래로 내려왔어요" : "시작까지 " + pct(a.now.p, z.from)}</div></div>`).join("");
   return tilesOf(a, B, { n: B.list.length, h: B.list.map((p, i) => `<div class="tile"><div class="k">${i + 1}번 자리</div>
-      <div class="p num c-fut">${fmt(a, p)}</div><div class="d num">${pct(a.now.p, p)}</div></div>`).join("") }, zones ? `<div class="tiles two">${zones}</div>` : "");
+      <div class="p num c-fut">${fmt(a, p)}</div><div class="d num">${a.now.p <= p ? "도달 · 칸 체결 확인 중" : pct(a.now.p, p)}</div></div>`).join("") }, zones ? `<div class="tiles two">${zones}</div>` : "");
 }
 function floor(a) {
   const B = a.floor || a.refs; if (!B) return "";
