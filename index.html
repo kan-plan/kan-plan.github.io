@@ -238,15 +238,15 @@ footer { color: var(--ink3); font-size: 13px; border-top: 1px solid var(--hair);
    zones    : 매집 구간 등 (from~to)
    floor    : 바닥 시나리오
    items    : 맨 아래 '전체 가격 지도'에 그릴 선·구간                                  */
-const UPDATED = "2026-12-05 21:55";
+const UPDATED = "2026-12-05 22:00";
 
 const ASSETS = [
   {
     id: "btc", name: "BTC", unit: "", scale: "log", lo: 20500, hi: 100000,
     now: { p: 43130, at: "12/5 21:05" }, live: "BTC-USDT-SWAP",
     status: ["숏 30% 보유", "short"],
-    next: "38k · 35k · 32k 지정가를 걸어 뒀어요. 선물은 실시간으로 들어갈 예정이에요",
-    memo: { at: "12/5 21:49", lines: ["38k · 35k · 32k 지정가 걸어 둠", "손절은 없음", "선물은 실시간으로 들어갈 예정", "세 자리 비율은 확인 중"] },
+    next: "숏은 41k · 38k 에서 마저 익절, 롱은 38k · 35k · 32k 지정가로 기다려요",
+    memo: { at: "12/5 21:49", lines: ["숏 익절은 그대로 (41k 15% · 38k 15% 완익)", "롱 진입 지정가 38k · 35k · 32k 걸어 둠, 손절 없음", "38k 는 숏 완익과 롱 첫 진입이 겹치는 자리", "선물은 실시간으로 더 들어갈 수 있음", "롱 세 자리 비율은 확인 중"] },
     journey: {
       side: "short", entry: 85677.9, title: "숏 익절 여정", sub: "3달 스윙 숏을 네 번에 나눠 정리해요. 비율은 처음 물량 기준이에요.",
       steps: [
@@ -257,7 +257,7 @@ const ASSETS = [
       ],
       foot: "예: 처음 1개를 잡았다면 56k에서 0.5개, 47k에서 0.2개, 41k와 38k에서 0.15개씩 정리해서 완익."
     },
-    longs: { title: "매집 자리", sub: "선물 롱은 정해진 자리 없이 실시간으로 들어가요 (12/5). 지난 자리 48.5k · 46.7k 는 지웠어요.", list: [] },
+    longs: { title: "롱 진입 자리", sub: "지정가로 걸어 뒀어요, 손절 없음 (12/5). 선물은 실시간으로 더 들어갈 수 있어요.", list: [38000, 35000, 32000] },
     zones: [
       { k: "현물 매집", c: "spot", from: 48000, to: 24000, n: "48k부터 24k까지 나눠서" },
       { k: "선물 저배율 매집", c: "fut", from: 41000, to: 39000, n: "청산가는 23k 아래로 안전하게" }
@@ -273,9 +273,7 @@ const ASSETS = [
       { kind: "level", lane: 1, p: 47000, c: "take", label: "2차 20% 완료", note: "12/5 도달" },
       { kind: "level", lane: 1, p: 41000, c: "take", label: "3차 15%", note: "" },
       { kind: "level", lane: 1, p: 38000, c: "take", below: true, label: "완익 15%", note: "" },
-      { kind: "level", lane: 2, p: 38000, c: "spot", label: "지정가 38k", note: "" },
-      { kind: "level", lane: 2, p: 35000, c: "spot", label: "지정가 35k", note: "" },
-      { kind: "level", lane: 2, p: 32000, c: "spot", label: "지정가 32k", note: "손절 없음" },
+      { kind: "band", lane: 3, top: 38000, bot: 32000, c: "fut", label: "롱 38 · 35 · 32k", note: "지정가, 손절 없음" },
       { kind: "band", lane: 2, top: 48000, bot: 24000, c: "spot", label: "현물 매집", note: "48k부터 24k까지 분할" },
       { kind: "band", lane: 3, top: 41000, bot: 39000, c: "fut", label: "39~41k", note: "선물 저배율 매집" },
       { kind: "level", lane: 3, p: 23000, c: "fut", dash: true, below: true, label: "청산가 23k 아래", note: "", noDist: true },
@@ -325,6 +323,7 @@ const NOTES = { at: "11/06 17:55", title: "이쯤에서 보는 미장", items: [
   { k: "엔비디아", v: "55불 가면 주식으로 다 담으면 될 듯" }
 ], foot: "하락은 피했지만 너무 많은 사람이 피를 흘려서 마음 아프네요." };
 const LOG = [
+  { t: "12/05 22:00", m: "정정: 38k · 35k · 32k 는 롱 진입 지정가(손절 없음). 숏 익절은 그대로 41k 15% · 38k 15% 완익." },
   { t: "12/05 21:55", m: "칸 12/5 21:49: 38k · 35k · 32k 지정가 걸어 둠, 손절 없음, 선물은 실시간 진입. 지난 롱 자리 48.5k · 46.7k 삭제. 세 자리 비율은 확인 중." },
   { t: "12/05 12:35", m: "12/5 급락(장중 41.7k): 2차 익절 47k 도달 -> 숏 정리 70%, 남은 30%. 롱 자리 48.5k · 46.7k 도 가격이 지나감(칸 체결 여부 확인 중). 가격이 지난 자리는 자동으로 '도달' 표시." },
   { t: "12/05 03:10", m: "칸 12/5 03:03: 숏 익절 자리는 그대로(47k 20% · 41k 15% · 38k 15% 완익). 롱 매수는 48.5k · 46.7k 두 자리만 (50.5k · 48k · 45k 삭제)." },
