@@ -238,14 +238,15 @@ footer { color: var(--ink3); font-size: 13px; border-top: 1px solid var(--hair);
    zones    : 매집 구간 등 (from~to)
    floor    : 바닥 시나리오
    items    : 맨 아래 '전체 가격 지도'에 그릴 선·구간                                  */
-const UPDATED = "2026-12-05 12:35";
+const UPDATED = "2026-12-05 21:55";
 
 const ASSETS = [
   {
     id: "btc", name: "BTC", unit: "", scale: "log", lo: 20500, hi: 100000,
-    now: { p: 43809, at: "12/5 12:06" }, live: "BTC-USDT-SWAP",
+    now: { p: 43130, at: "12/5 21:05" }, live: "BTC-USDT-SWAP",
     status: ["숏 30% 보유", "short"],
-    next: "47k 익절 도달, 다음은 41k에서 15%. 롱 자리 48.5k · 46.7k도 지나갔어요",
+    next: "38k · 35k · 32k 지정가를 걸어 뒀어요. 선물은 실시간으로 들어갈 예정이에요",
+    memo: { at: "12/5 21:49", lines: ["38k · 35k · 32k 지정가 걸어 둠", "손절은 없음", "선물은 실시간으로 들어갈 예정", "세 자리 비율은 확인 중"] },
     journey: {
       side: "short", entry: 85677.9, title: "숏 익절 여정", sub: "3달 스윙 숏을 네 번에 나눠 정리해요. 비율은 처음 물량 기준이에요.",
       steps: [
@@ -256,7 +257,7 @@ const ASSETS = [
       ],
       foot: "예: 처음 1개를 잡았다면 56k에서 0.5개, 47k에서 0.2개, 41k와 38k에서 0.15개씩 정리해서 완익."
     },
-    longs: { title: "롱 매수 자리", sub: "두 자리 모두 12/5 급락 때 가격이 지나갔어요. 다음 자리는 칸 확인 중이에요.", list: [48500, 46700] },
+    longs: { title: "매집 자리", sub: "선물 롱은 정해진 자리 없이 실시간으로 들어가요 (12/5). 지난 자리 48.5k · 46.7k 는 지웠어요.", list: [] },
     zones: [
       { k: "현물 매집", c: "spot", from: 48000, to: 24000, n: "48k부터 24k까지 나눠서" },
       { k: "선물 저배율 매집", c: "fut", from: 41000, to: 39000, n: "청산가는 23k 아래로 안전하게" }
@@ -272,7 +273,9 @@ const ASSETS = [
       { kind: "level", lane: 1, p: 47000, c: "take", label: "2차 20% 완료", note: "12/5 도달" },
       { kind: "level", lane: 1, p: 41000, c: "take", label: "3차 15%", note: "" },
       { kind: "level", lane: 1, p: 38000, c: "take", below: true, label: "완익 15%", note: "" },
-      { kind: "band", lane: 3, top: 48500, bot: 46700, c: "fut", label: "롱 48.5 · 46.7k", note: "두 자리만" },
+      { kind: "level", lane: 2, p: 38000, c: "spot", label: "지정가 38k", note: "" },
+      { kind: "level", lane: 2, p: 35000, c: "spot", label: "지정가 35k", note: "" },
+      { kind: "level", lane: 2, p: 32000, c: "spot", label: "지정가 32k", note: "손절 없음" },
       { kind: "band", lane: 2, top: 48000, bot: 24000, c: "spot", label: "현물 매집", note: "48k부터 24k까지 분할" },
       { kind: "band", lane: 3, top: 41000, bot: 39000, c: "fut", label: "39~41k", note: "선물 저배율 매집" },
       { kind: "level", lane: 3, p: 23000, c: "fut", dash: true, below: true, label: "청산가 23k 아래", note: "", noDist: true },
@@ -322,6 +325,7 @@ const NOTES = { at: "11/06 17:55", title: "이쯤에서 보는 미장", items: [
   { k: "엔비디아", v: "55불 가면 주식으로 다 담으면 될 듯" }
 ], foot: "하락은 피했지만 너무 많은 사람이 피를 흘려서 마음 아프네요." };
 const LOG = [
+  { t: "12/05 21:55", m: "칸 12/5 21:49: 38k · 35k · 32k 지정가 걸어 둠, 손절 없음, 선물은 실시간 진입. 지난 롱 자리 48.5k · 46.7k 삭제. 세 자리 비율은 확인 중." },
   { t: "12/05 12:35", m: "12/5 급락(장중 41.7k): 2차 익절 47k 도달 -> 숏 정리 70%, 남은 30%. 롱 자리 48.5k · 46.7k 도 가격이 지나감(칸 체결 여부 확인 중). 가격이 지난 자리는 자동으로 '도달' 표시." },
   { t: "12/05 03:10", m: "칸 12/5 03:03: 숏 익절 자리는 그대로(47k 20% · 41k 15% · 38k 15% 완익). 롱 매수는 48.5k · 46.7k 두 자리만 (50.5k · 48k · 45k 삭제)." },
   { t: "12/03 20:50", m: "사이트 새 단장: 현재가를 크게, 숏 익절 여정(완료 50% → 47k → 41k → 38k 완익), 롱 자리·바닥 시나리오를 큰 숫자로. 가격 지도와 표는 아래로." },
@@ -409,7 +413,7 @@ function journey(a) {
 function tilesOf(a, block, items, extra) {
   if (!block) return "";
   return `<section class="scene"><div class="scene-head"><h2>${esc(block.title)}</h2>${block.sub ? `<p>${esc(block.sub)}</p>` : ""}</div>
-    <div class="tiles${items.n <= 3 ? " three" : ""}"${items.n <= 3 ? ` style="grid-template-columns:repeat(${items.n},minmax(0,1fr))"` : ""}>${items.h}</div>${extra || ""}</section>`;
+    ${items.n ? `<div class="tiles${items.n <= 3 ? " three" : ""}"${items.n <= 3 ? ` style="grid-template-columns:repeat(${items.n},minmax(0,1fr))"` : ""}>${items.h}</div>` : ""}${extra || ""}</section>`;
 }
 function longs(a) {
   const B = a.longs; if (!B) return "";
@@ -417,12 +421,18 @@ function longs(a) {
       <div class="p num range c-${z.c}">${fmt(a, z.from)}<i>→</i>${fmt(a, z.to)}</div><div class="d">${esc(z.n)}</div>
       <div class="n num">${a.now.p <= z.from && a.now.p >= z.to ? "지금 이 구간이에요" : a.now.p < z.to ? "구간 아래로 내려왔어요" : "시작까지 " + pct(a.now.p, z.from)}</div></div>`).join("");
   return tilesOf(a, B, { n: B.list.length, h: B.list.map((p, i) => `<div class="tile"><div class="k">${i + 1}번 자리</div>
-      <div class="p num c-fut">${fmt(a, p)}</div><div class="d num">${a.now.p <= p ? "도달 · 칸 체결 확인 중" : pct(a.now.p, p)}</div></div>`).join("") }, zones ? `<div class="tiles two">${zones}</div>` : "");
+      <div class="p num c-fut">${fmt(a, p)}</div><div class="d num">${a.now.p <= p ? "도달 · 칸 체결 확인 중" : pct(a.now.p, p)}</div></div>`).join("") }, zones ? `<div class="tiles two"${B.list.length ? "" : ' style="margin-top:0"'}>${zones}</div>` : "");
 }
 function floor(a) {
   const B = a.floor || a.refs; if (!B) return "";
   return tilesOf(a, B, { n: B.list.length, h: B.list.map(x => `<div class="tile"><div class="k">${esc(x.k)}</div>
       <div class="p num c-${x.c}">${fmt(a, x.p)}</div><div class="d num">${pct(a.now.p, x.p)}</div></div>`).join("") });
+}
+function memo(a) {
+  if (!a.memo) return "";
+  return `<section class="scene" style="padding-top:40px"><div class="list" style="padding:22px 24px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:19px">칸 최신 메모</b><span class="num" style="color:var(--ink3);font-size:14px">${esc(a.memo.at)}</span></div>
+    ${a.memo.lines.map(l => `<div style="font-size:17px;padding:6px 0;border-top:1px solid var(--hair)">${esc(l)}</div>`).join("")}</div></section>`;
 }
 function quote(a) {
   if (!a.quote) return "";
@@ -476,7 +486,7 @@ function niceTicks(a) {
 function render(id) {
   const a = ASSETS.find(x => x.id === id) || ASSETS[0];
   tabs(a.id);
-  $("view").innerHTML = hero(a) + journey(a) + longs(a) + floor(a) + quote(a) + map(a);
+  $("view").innerHTML = hero(a) + memo(a) + journey(a) + longs(a) + floor(a) + quote(a) + map(a);
 }
 
 $("notes-sec").innerHTML = NOTES ? `<div class="scene-head"><h2>${esc(NOTES.title)}</h2><p class="num">${esc(NOTES.at)}</p></div>
